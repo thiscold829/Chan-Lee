@@ -1147,3 +1147,12 @@ html[data-lang="ko"] .wk__tn{line-height:1.05}
 .aig__d{text-wrap:balance}
 .wk__hero:has(> .aig--feat){margin-bottom:clamp(36px,6vh,64px)}
 @media (max-width:640px){.apd__cols{row-gap:24px}}
+
+/* 59판: 규칙마다 이유 한 줄 */
+.rules--why li{padding:clamp(16px,1.6vw,20px) 0}
+.rules--why .rules__t{margin:0;text-wrap:pretty}
+.rules--why .rules__w{margin:6px 0 0;max-width:52em;font-size:clamp(14px,1.05vw,15px);font-weight:400;line-height:1.6;color:var(--dim);text-wrap:pretty}
+/* 59판: 뜻 단위 줄바꿈(main.js 끝의 59판 줄바꿈이 마디를 묶음) */
+.lb-nw,.lb-m l-s,.lb-m l-c,.lb-m l-p,.lb-m l-w{white-space:nowrap}
+l-g::before{content:"\200b"}
+.lb-nw l-g::before,.lb-m l-g::before{content:none}
