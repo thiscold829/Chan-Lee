@@ -1132,3 +1132,18 @@ html[data-lang="ko"] .wk__tn{line-height:1.05}
   .sgrid{grid-template-columns:minmax(0,1fr);gap:30px}
   .sgrid--q,.sgrid--q5{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
 }
+
+/* 58판: 상세 창의 개발 목적, 맨 아래 작은 글, 휴대폰 사진 줄 */
+.apd__aim{margin-top:18px;padding-bottom:20px;border-bottom:1px solid var(--line-2)}
+.apd__why{font-size:16px;line-height:1.5;letter-spacing:-.01em;color:var(--ink)}
+.apd__aim + .apd__cols{margin-top:20px}
+.apd__cols + .apd__note{margin:22px 0 4px}
+@media (max-width:640px){
+  .apd__f{flex:0 0 auto;width:min-content}
+  .apd__ph img{width:auto;height:240px;max-height:none;max-width:none}
+  .apd__f figcaption{min-width:11em}
+  .apd__aim{margin-top:8px}
+}
+.aig__d{text-wrap:balance}
+.wk__hero:has(> .aig--feat){margin-bottom:clamp(36px,6vh,64px)}
+@media (max-width:640px){.apd__cols{row-gap:24px}}
