@@ -1156,3 +1156,12 @@ html[data-lang="ko"] .wk__tn{line-height:1.05}
 .lb-nw,.lb-m l-s,.lb-m l-c,.lb-m l-p,.lb-m l-w{white-space:nowrap}
 l-g::before{content:"\200b"}
 .lb-nw l-g::before,.lb-m l-g::before{content:none}
+
+/* 62판: CETO 상세 창 맨 위 견본 영상(1920x1270). 멈춤 단추는 영상 오른쪽 아래에 얹고, 설명은 사진 설명과 같은 글씨로 */
+.apd__clip{margin:0 0 18px}
+.apd__clip .clip{position:relative}
+.apd__clip .clip video{aspect-ratio:1920/1270;background:#e3e8ee;outline:1px solid var(--line-2);outline-offset:-1px;cursor:pointer}
+.apd__clip .clip__bar{position:absolute;right:10px;bottom:10px;margin:0}
+.apd__clip .clip__btn{background:var(--bg);border-color:var(--line-2)}
+.apd__clip figcaption{margin-top:7px;font-size:12px;line-height:1.45;color:var(--mute)}
+@media (max-width:640px){.apd__clip{margin-bottom:14px}.apd__clip .clip__bar{right:8px;bottom:8px}}
