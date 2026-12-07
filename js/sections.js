@@ -9,26 +9,6 @@
   }
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 대표 작업 거르기
-  var filters = all('[data-filter]');
-  var tiles = all('.tile');
-  function filter(key) {
-    filters.forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-filter') === key); });
-    tiles.forEach(function (t) {
-      var cats = ' ' + (t.getAttribute('data-cat') || '') + ' ';
-      t.hidden = key !== 'all' && cats.indexOf(' ' + key + ' ') < 0;
-    });
-    // 묶음 제목은 그 묶음에 보이는 칸이 있을 때만
-    all('.tiles__g').forEach(function (g) {
-      var el = g.nextElementSibling, any = false;
-      while (el && !el.classList.contains('tiles__g')) { if (!el.hidden) any = true; el = el.nextElementSibling; }
-      g.hidden = !any;
-    });
-  }
-  filters.forEach(function (btn) {
-    btn.addEventListener('click', function () { filter(btn.getAttribute('data-filter')); });
-  });
-
   // 전체 작업 목록 거르기
   var ifilters = all('[data-ifilter]');
   ifilters.forEach(function (btn) {
@@ -37,36 +17,6 @@
       ifilters.forEach(function (b) { b.classList.toggle('is-on', b === btn); });
       all('.idx tbody tr').forEach(function (tr) { tr.hidden = key !== 'all' && tr.getAttribute('data-type') !== key; });
     });
-  });
-
-  // 첫 화면 낱말을 누르면 그 분야의 작업만 보여 준다
-  var goto = { scientist: 'research', planner: 'planning', builder: 'making' };
-  all('.role').forEach(function (el) {
-    function go() {
-      var key = goto[el.getAttribute('data-key')];
-      var work = document.getElementById('work');
-      if (!work) return;
-      filter(key);
-      work.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    }
-    el.addEventListener('click', go);
-    el.addEventListener('keydown', function (e) { if (e.key === 'Enter') go(); });
-  });
-
-  // 소메뉴·주소의 ?cat=: 첫 화면의 작업 격자를 그 분야로 거른다. 같은 쪽 안에서 누르면 다시 읽지 않고 거른 뒤 내려간다
-  var cat = null;
-  try { cat = new URLSearchParams(location.search).get('cat'); } catch (err) {}
-  if (cat && filters.length && ['research', 'planning', 'making', 'all'].indexOf(cat) >= 0) filter(cat);
-  document.addEventListener('click', function (e) {
-    var a = e.target && e.target.closest && e.target.closest('a[href*="?cat="]');
-    var work = document.getElementById('work');
-    if (!a || !work || !filters.length) return;
-    var m = a.getAttribute('href').match(/cat=(\w+)/);
-    if (!m) return;
-    e.preventDefault();
-    filter(m[1]);
-    work.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    try { history.replaceState(null, '', '?cat=' + m[1] + '#work'); } catch (err) {}
   });
 
   // 위험지수: 지표 다섯 개의 가중합

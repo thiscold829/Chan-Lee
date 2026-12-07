@@ -1332,3 +1332,43 @@ html.apd-fly .apd[open],html.apd-fly .apd[open]::backdrop{animation:none}
   .apd__g{margin-top:40px}
   .apd__g .apd__f--t{flex-basis:calc((100% - 16px) / 2)}
 }
+
+/* ================================================================ 67판: 고르지 않고 한눈에
+   프로젝트는 늘 전체. 넓은 화면은 여섯 칸 격자(보통 칸 둘, KACE와 K-HBM은 셋씩 반, Apps와 석사논문은 한 줄 전체).
+   태블릿(861~1080, 두 칸)은 KACE와 디자인이 한 줄 전체라 구멍이 없다. 석사논문은 어느 너비에서나 작은 그림과 글의 얇은 한 줄 */
+@media (min-width:1081px){
+  .tiles--six{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tiles--six > .tile{grid-column:span 2}
+  .tiles--six > .tile--half{grid-column:span 3}
+  .tiles--six > .tile--wide{grid-column:1 / -1}
+  .tiles--six > .tile--wide .tile__media{grid-column:1 / span 4}
+  .tiles--six > .tile--wide .tile__side{grid-column:5 / span 2}
+}
+@media (min-width:861px) and (max-width:1080px){
+  .tiles--six > .tile--lead{grid-column:1 / -1}
+}
+.tiles--six > .tile--line{grid-column:1 / -1;display:grid;grid-template-columns:clamp(150px,16vw,200px) minmax(0,1fr);grid-template-rows:auto auto 1fr;
+  column-gap:clamp(18px,2.4vw,36px);row-gap:6px;align-items:start;padding-top:clamp(22px,3vh,30px);border-top:1px solid var(--line)}
+.tile--line .tile__media{grid-column:1;grid-row:1 / span 3;width:100%}
+.tile--line .tile__k,.tile--line .tile__t,.tile--line .tile__d{grid-column:2;margin:0}
+.tile--line .tile__go{display:none}
+@media (min-width:1081px){
+  .tiles--six > .tile--line{grid-template-columns:subgrid}
+  .tile--line .tile__k,.tile--line .tile__t,.tile--line .tile__d{grid-column:2 / -1}
+}
+@media (max-width:600px){
+  .tiles--six > .tile--line{grid-template-columns:112px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:22px 0 0}
+  .tile--line .tile__t{font-size:18px}
+  .tile--line .tile__d{font-size:13px}
+}
+
+/* 문서와 화면(첫 화면): 이름 붙은 두 줄, 다섯 장씩. 휴대폰은 두 칸에 첫 장만 한 줄 전체 */
+.dgroups{display:grid;row-gap:clamp(34px,5vh,56px)}
+.covers--g .tiles__g{grid-column:1 / -1;margin:0 0 clamp(2px,.6vh,8px);padding:0;border:0}
+@media (min-width:601px){
+  .covers--g{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .covers--g{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .covers--g > a:first-of-type{grid-column:1 / -1}
+}
