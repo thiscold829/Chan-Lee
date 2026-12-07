@@ -1254,3 +1254,13 @@ html.v-list .wk__hero:has(> .aig--feat){margin-bottom:clamp(28px,4vh,44px)}
 .apd__ph .apd__clip .clip video{width:calc(var(--ph) * 1.512);height:var(--ph)}
 /* 누른 칸에서 커지며 열리고 그 칸으로 접히며 닫힘(sections.js). 스크립트가 맡을 때는 원래의 짧은 등장 효과를 끔 */
 html.apd-fly .apd[open],html.apd-fly .apd[open]::backdrop{animation:none}
+
+/* 66판: 구간 머리는 큰 제목 하나 */
+.sec__t{margin-top:0}
+/* 아카이브 머리: 묶음 제목처럼 왼쪽 이름, 오른쪽 연도(휴대폰은 이름 아래 한 줄) */
+.sec--years .sec__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px}
+.sec--years .sec__d{margin:0;max-width:none;font:400 16px/1.2 var(--sans);letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:600px){
+  .sec--years .sec__head{display:block}
+  .sec--years .sec__d{margin-top:6px;font-size:15px}
+}
