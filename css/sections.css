@@ -1264,3 +1264,71 @@ html.apd-fly .apd[open],html.apd-fly .apd[open]::backdrop{animation:none}
   .sec--years .sec__head{display:block}
   .sec--years .sec__d{margin-top:6px;font-size:15px}
 }
+
+/* ===== 65판 ===== */
+/* 한중박 창: 박물관 쪽 짜임 그대로. 머리는 다른 상세 창과 같음 */
+/* 몸: 사실 칸, 로비 그림, 구간. 구간 이름은 쪽에서처럼 읽는 동안 붙어 있음(창 몸 기준) */
+.apd--deep .apd__body{padding-top:clamp(22px,3.4vh,32px);padding-bottom:clamp(24px,5vh,56px)}
+.apd--deep .wk__h{top:clamp(22px,3.4vh,32px)}
+.apd--deep .apd__ws:last-child{padding-bottom:0}
+
+/* 앱 상세 창: 첫 화면 왼쪽 개발 목적과 특장점, 오른쪽 그 앱을 가장 잘 보여 주는 재료(영상은 소리 없이 자동재생, 닫으면 멈춤). 그 아래 화면 그림이 보이기 시작 */
+.apd--lead .apd__body{container-type:size;padding-top:clamp(22px,3.4vh,32px);padding-bottom:clamp(32px,6vh,64px)}
+.apd__hero{--hc:0px;margin:0}
+.apd__hero:has(.apd__hc){--hc:30px}
+.apd__hero .clip{position:relative}
+.apd__hero video,.apd__hero img{display:block;width:100%;height:auto;aspect-ratio:var(--ar);outline:1px solid var(--line-2);outline-offset:-1px}
+.apd__hero video{background:#e3e8ee;cursor:pointer}
+.apd__hero img{cursor:zoom-in}
+/* 좁은 그림 둘(영종도): 같은 높이로 나란히 */
+.apd__hero--pair{display:grid;grid-template-columns:var(--c);column-gap:var(--gx);align-items:start}
+.apd__hero--pair figure{margin:0;min-width:0}
+.apd__hero--pair img{aspect-ratio:auto}
+.apd__hero .clip__bar{position:absolute;right:12px;bottom:12px;margin:0}
+.apd__hero .clip__btn{background:var(--bg);border-color:var(--line-2)}
+.apd__hc{margin-top:10px;font-size:12px;line-height:1.45;color:var(--mute)}
+.apd__lt .apd__h{margin-bottom:10px}
+.apd--lead .apd__why{margin:0;font-size:clamp(19px,1.55vw,23px);font-weight:500;line-height:1.45;letter-spacing:-.02em;color:var(--ink);word-break:keep-all;text-wrap:wrap}
+.apd__pts{margin-top:clamp(28px,4.5vh,44px)}
+.apd__lt .ticks{margin:0;max-width:none}
+.apd__lt .ticks li{padding:5px 0 5px 18px}
+/* 화면 그림: 줄마다 높이가 같게(가로세로 비대로 너비를 나눔), 그림이 적은 줄은 같은 높이로 왼쪽부터. 누르면 크게 */
+.apd__g{display:grid;row-gap:clamp(28px,4vh,40px);margin-top:56px}
+.apd__r{display:grid;grid-template-columns:var(--c);column-gap:24px;align-items:start}
+.apd__g .apd__f{width:auto;min-width:0;margin:0}
+.apd__g img{display:block;width:100%;height:auto;outline:1px solid var(--line-2);outline-offset:-1px;cursor:zoom-in}
+.apd__g figcaption{min-width:0;margin-top:9px}
+/* 주요 기능: 맨 끝, 왼쪽 이름과 오른쪽 목록 */
+.apd__fn{margin-top:clamp(48px,8vh,80px);padding-top:clamp(28px,4vh,40px);border-top:1px solid var(--line)}
+.apd__fn .ticks{margin:0;max-width:none}
+.apd--lead .apd__note{margin:32px 0 0}
+@media (min-width:1024px){
+  .apd__lead,.apd__fn{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(20px,2.4vw,32px);align-items:start}
+  .apd__lt{grid-column:1/5;grid-row:1}
+  /* 재료는 오른쪽 여덟 칸, 높이는 아래 그림이 100px 남짓 보일 만큼까지 */
+  .apd__lead .apd__hero{grid-column:5/13;grid-row:1;justify-self:end;width:min(100%,calc((100cqh - 110px - var(--hc)) * var(--ar) + var(--gx,0px)))}
+  .apd__fn .apd__h{grid-column:1/5}
+  .apd__fn .ticks{grid-column:5/13}
+}
+@media (min-width:1024px) and (max-width:1399px){
+  /* 노트북 너비: 글 칸을 다섯 칸으로 넓혀 글이 재료보다 길어지지 않게 */
+  .apd__lt,.apd__fn .apd__h{grid-column:1/6}
+  .apd__lead .apd__hero,.apd__fn .ticks{grid-column:6/13}
+}
+@media (max-width:1023px){
+  .apd__lt{margin-top:28px}
+  .apd__fn .apd__h{margin-bottom:10px}
+  /* 좁은 화면: 줄을 풀어 넓은 그림은 한 줄 전부, 휴대폰 화면은 세 장씩(휴대폰에서는 두 장씩) */
+  .apd__g{display:flex;flex-wrap:wrap;gap:28px 16px}
+  .apd__r{display:contents}
+  .apd__g .apd__f{flex:0 0 100%}
+  .apd__g .apd__f--t{flex:0 0 calc((100% - 32px) / 3)}
+}
+
+@media (max-width:640px){
+  .apd__hero .clip__bar{right:8px;bottom:8px}
+  .apd__lt{margin-top:22px}
+  .apd--lead .apd__why{font-size:18px}
+  .apd__g{margin-top:40px}
+  .apd__g .apd__f--t{flex-basis:calc((100% - 16px) / 2)}
+}

@@ -332,7 +332,7 @@
         }, { passive: true });
       }
     }
-    var group = target.closest('.strip, .pgrid, .covers, .wk__b, .wk__sec') || document;
+    var group = target.closest('.strip, .pgrid, .covers, .apd__body, .wk__b, .wk__sec') || document;
     lbImgs = all('img.zoom', group);
     if (lbImgs.indexOf(target) < 0) lbImgs = [target];
     lbShow(lbImgs.indexOf(target));
