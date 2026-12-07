@@ -1165,3 +1165,92 @@ l-g::before{content:"\200b"}
 .apd__clip .clip__btn{background:var(--bg);border-color:var(--line-2)}
 .apd__clip figcaption{margin-top:7px;font-size:12px;line-height:1.45;color:var(--mute)}
 @media (max-width:640px){.apd__clip{margin-bottom:14px}.apd__clip .clip__bar{right:8px;bottom:8px}}
+
+/* ===== 64판 ===== */
+/* 첫 화면 증거 줄: 동사마다 첫 줄만 밝게 */
+.role__proof li{color:var(--mute)}
+.role__proof li:first-child{color:var(--ink)}
+
+/* Apps 넓은 칸: 아래 칸들과 같은 세 칸 격자, 그림 두 칸과 글 한 칸. 글이 길어지면 그림이 높이를 따라 채움 */
+.tile--wide{grid-column:1 / -1;display:grid;grid-template-columns:subgrid;align-items:stretch;gap:inherit}
+.tile--wide .tile__media{grid-column:1 / span 2;aspect-ratio:1600 / 720;justify-self:stretch;align-self:stretch;min-width:0}
+.tile--wide .tile__side{grid-column:3;display:flex;flex-direction:column;gap:13px;min-width:0}
+.tile--wide .tile__t{display:flex;align-items:baseline;margin:10px 0 0;font-size:clamp(44px,4vw,60px);line-height:.95;letter-spacing:-.04em}
+.tile__dot{font-style:normal;color:var(--acc)}
+.tile--wide .tile__d{max-width:30ch}
+.tile__pick{margin:auto 0 0}
+.tile__pl,.tile__all{margin:0;font:400 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.tile__pl{margin-bottom:10px}
+.tile__all{margin-top:13px;transition:color .2s}
+.tile:hover .tile__all{color:var(--ink)}
+.tile__feat{margin:0;padding:0;list-style:none;border-bottom:1px solid var(--line)}
+.tile__feat li{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:11px 0 10px;border-top:1px solid var(--line)}
+.tile__feat b{font-weight:500;font-size:15px;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.tile__feat span{font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:1080px){
+  .tile--wide .tile__media{grid-column:1 / -1}
+  .tile--wide .tile__side{grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(18px,2.4vw,36px);row-gap:12px;align-items:start}
+  .tile--wide .tile__k{grid-column:1 / -1}
+  .tile--wide .tile__t,.tile--wide .tile__d{grid-column:1}
+  .tile--wide .tile__pick{grid-column:2;grid-row:2 / span 3;margin:0}
+}
+@media (max-width:860px){
+  .tile--wide{display:flex;flex-direction:column;gap:13px}
+  .tile--wide .tile__side{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+  .tile--wide .tile__pick{margin-top:10px}
+  .tile--wide .tile__t{font-size:clamp(40px,11vw,52px)}
+}
+@media (max-width:600px){
+  .tile--wide{padding-bottom:42px}
+  .tile--wide .tile__media{aspect-ratio:1600 / 720}
+}
+
+/* Apps 쪽: 칩 줄 오른쪽 끝에 '카드 | 목록', 바로 아래가 카드. 머리의 EN | KO와 같은 모양. 칩 줄이 숨는 좁은 화면에서는 단추만 */
+.onbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 0 clamp(22px,3.5vh,36px)}
+.onbar .onpage{padding:0}
+.onbar .vw{margin-left:auto}
+.vw{display:inline-flex;border:1px solid var(--line)}
+.vw[hidden]{display:none}
+.vw button{min-height:34px;padding:0 13px;font:400 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);cursor:pointer;touch-action:manipulation;transition:color .2s,background .2s}
+html[data-lang="ko"] .vw button{letter-spacing:0}
+.vw button + button{border-left:1px solid var(--line)}
+.vw button:hover{color:var(--ink)}
+.vw button[aria-pressed="true"]{color:var(--bg);background:var(--ink)}
+@media (max-width:640px){.vw button{min-height:44px;padding:0 16px}}
+
+/* 목록으로 보기: 같은 자리의 카드가 이름과 한 줄 설명의 목록으로. 누르면 카드와 같은 곳(상세 창, 과제 쪽, 사이트)으로 */
+html.v-list .aig{grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,3vw,44px);row-gap:0}
+html.v-list .aig--feat{grid-template-columns:repeat(4,minmax(0,1fr))}
+html.v-list .aig__m,html.v-list .aig__more,html.v-list .aig__u,html.v-list .aig__tag{display:none}
+html.v-list .aig__i{padding:10px 0 12px;border-top:1px solid var(--line-2)}
+html.v-list .aig .aig__g + .aig__i,html.v-list .aig .aig__g ~ .aig__i{margin:0}
+html.v-list .aig__t,html.v-list .aig--feat .aig__t,html.v-list .aig--4 .aig__t,html.v-list .aig--3 .aig__t{margin:0;font-size:15px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
+html.v-list .aig__d,html.v-list .aig--feat .aig__d{margin-top:3px;font-size:13px;line-height:1.45;color:var(--mute);text-wrap:pretty}
+html.v-list .aig + .aig{margin-top:clamp(28px,4vh,44px)}
+html.v-list .wk__hero:has(> .aig--feat){margin-bottom:clamp(28px,4vh,44px)}
+@media (max-width:1080px){html.v-list .aig--feat{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){html.v-list .aig{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){
+  html.v-list .aig,html.v-list .aig--feat{column-gap:18px}
+  html.v-list .aig__d{display:none}
+  html.v-list .aig__i{padding:11px 0}
+}
+
+/* 상세 창: 화면을 거의 다 채우고, 사진은 한 줄에 두세 장이 보이는 높이(--ph)로 옆으로 넘김. 누르면 크게 보기. 영상도 그 줄의 첫 칸 */
+@media (min-width:641px){
+  .apd{width:min(1440px,calc(100vw - 48px));height:calc(100vh - 40px);max-height:none;--ph:clamp(220px,min(calc((min(1440px,100vw - 48px) - 74px) / 3.72),46vh),400px)}
+  .apd__head{padding:24px 32px 18px}
+  .apd__body{padding:24px 32px 12px}
+  .apd__foot{padding:14px 32px}
+}
+@media (max-width:640px){
+  .apd{--ph:clamp(150px,calc((100vw - 32px) / 2.12),230px)}
+  .apd__ph{grid-auto-columns:max-content}
+  .apd__f{width:min-content}
+  .apd__f figcaption{min-width:7.5em}
+}
+.apd__ph img{height:var(--ph);width:auto;max-width:none;max-height:none;object-fit:initial;background:none}
+.apd__ph .apd__clip{margin:0;width:min-content}
+.apd__ph .apd__clip .clip video{width:calc(var(--ph) * 1.512);height:var(--ph)}
+/* 누른 칸에서 커지며 열리고 그 칸으로 접히며 닫힘(sections.js). 스크립트가 맡을 때는 원래의 짧은 등장 효과를 끔 */
+html.apd-fly .apd[open],html.apd-fly .apd[open]::backdrop{animation:none}

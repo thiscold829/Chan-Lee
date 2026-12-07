@@ -395,6 +395,17 @@
     st.addEventListener('dragstart', function (e) { e.preventDefault(); });
   });
 
+  all('.vw').forEach(function (v) {
+    var bs = all('button[data-view]', v);
+    v.hidden = false;
+    bs.forEach(function (b) {
+      b.addEventListener('click', function () {
+        document.documentElement.classList.toggle('v-list', b.getAttribute('data-view') === 'list');
+        bs.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      });
+    });
+  });
+
   // 영상: 화면에 들어오면 소리 없이 재생, 벗어나면 멈춤
   all('[data-clip]').forEach(function (box) {
     var v = box.querySelector('video');
@@ -659,14 +670,52 @@
   var dlgs = [].slice.call(document.querySelectorAll('dialog.apd'));
   if (!dlgs.length) return;
   var cur = null, popClose = false;
+  // 64판: 누른 칸에서 커지며 열리고, 닫으면 그 칸으로 접힘. 칸이 화면 밖이거나 주소로 바로 열면 제자리에서. 움직임 줄이기 설정이면 원래대로
+  var fly = !!Element.prototype.animate && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (fly) document.documentElement.classList.add('apd-fly');
+  function from(d) {
+    var o = d._from;
+    if (!o || !o.isConnected) return null;
+    var r = (o.querySelector('.aig__m') || o).getBoundingClientRect();
+    return r.width && r.bottom > 0 && r.top < innerHeight ? r : null;
+  }
+  function aim(d, r) {
+    var b = d.getBoundingClientRect();
+    if (!r) { d.style.transformOrigin = '50% 40%'; return 'scale(.97)'; }
+    d.style.transformOrigin = (r.left + r.width / 2 - b.left) + 'px ' + (r.top + r.height / 2 - b.top) + 'px';
+    return 'scale(' + Math.max(r.width / b.width, .06) + ')';
+  }
+  function fade(d, a, o) { try { o.pseudoElement = '::backdrop'; d.animate(a, o); } catch (e) {} }
+  function flyIn(d) {
+    if (!fly) return;
+    var r = from(d), t = aim(d, r);
+    d.animate([{ transform: t }, { transform: 'none' }], { duration: r ? 420 : 240, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    d.animate([{ opacity: 0 }, { opacity: 1 }], { duration: r ? 140 : 200, easing: 'linear' });
+    fade(d, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, easing: 'ease' });
+  }
+  function shut(d) {
+    if (!fly || !d.open) { d.close(); return; }
+    if (d._shut) return;
+    d._shut = true;
+    var r = from(d), t = aim(d, r), ms = r ? 300 : 180;
+    var a = d.animate([{ transform: 'none', opacity: 1 }, { opacity: 1, offset: .5 }, { transform: t, opacity: 0 }], { duration: ms, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    fade(d, [{ opacity: 1 }, { opacity: 0 }], { duration: ms, easing: 'ease', fill: 'forwards' });
+    a.onfinish = function () {
+      d._shut = false;
+      d.close();
+      d.getAnimations({ subtree: true }).forEach(function (x) { x.onfinish = null; x.cancel(); });
+    };
+  }
   // mode: 없음 = 기록 넣고 열기, 'hash' = 주소로 바로 열림(기록 없음), 'back' = 앞으로 가기로 돌아옴(기록은 이미 있음)
   function open(d, mode) {
     if (cur && cur.open && cur !== d) cur.close();
     cur = d;
     d._noPush = (mode === 'hash');
+    var was = d.open;
     if (!d.open) d.showModal();
     document.documentElement.classList.add('apd-open');
     var body = d.querySelector('.apd__body'); if (body) body.scrollTop = 0;
+    if (!was) flyIn(d);
     if (!mode) { try { history.pushState({ apd: d.id }, '', '#' + d.id); } catch (e) {} }
   }
   function close() {
@@ -674,10 +723,10 @@
     if (cur._noPush) {  // 주소로 바로 열린 창: 기록을 되돌리면 쪽을 떠나므로 주소만 지우고 닫음
       cur._noPush = false;
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-      cur.close(); return;
+      shut(cur); return;
     }
     if (history.state && history.state.apd === cur.id) { try { history.back(); return; } catch (e) {} }
-    cur.close();
+    shut(cur);
   }
   dlgs.forEach(function (d) {
     d.addEventListener('click', function (e) {
@@ -697,6 +746,7 @@
     var d = document.getElementById(t.getAttribute('data-apd'));
     if (!d) return;
     e.preventDefault();
+    d._from = t;
     open(d);
   });
   window.addEventListener('popstate', function () {
@@ -706,7 +756,7 @@
       return;
     }
     if (history.state && history.state.apd === cur.id) return;  // 크게 보기를 닫고 창 기록으로 돌아온 것
-    popClose = true; cur.close();
+    popClose = true; shut(cur);
   });
   var h = location.hash.slice(1), hd = h && document.getElementById(h);
   if (hd && hd.classList.contains('apd')) open(hd, 'hash');

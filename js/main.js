@@ -344,6 +344,8 @@
     work = work.filter(function (el) {  // 읽기: 들어갈 너비
       var m = el.__lb, b = el.__box, cs = getComputedStyle(b);
       m.av = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1;
+      m.k = b.offsetWidth ? b.getBoundingClientRect().width / b.offsetWidth : 1;  // 64판: 칸이 커지거나 접히는 중이면 그 배율
+      if (!(m.k > 0.01)) m.k = 1;
       m.head = !!el.closest(HEAD);
       m.sp = parseFloat(getComputedStyle(el).fontSize) * 0.27;
       return m.av > 40;
@@ -351,7 +353,7 @@
     work.forEach(function (el) { el.classList.add('lb-m'); });
     work.forEach(function (el) {  // 읽기: 마디마다 한 줄로 늘였을 때의 너비
       var m = el.__lb;
-      each(m.root, function (nd) { nd.w = nd.el.getBoundingClientRect().width; });
+      each(m.root, function (nd) { nd.w = nd.el.getBoundingClientRect().width / m.k; });
       // 가장 넓은 낱말 하나(칸보다 넓으면 낱말 속에서 끊기므로)
       var tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), rg = document.createRange(), n, x, re;
       m.big = 0; m.bigN = 0;
@@ -359,7 +361,7 @@
         re = /\S+/g;
         while ((x = re.exec(n.nodeValue))) {
           rg.setStart(n, x.index); rg.setEnd(n, x.index + x[0].length);
-          var bw = rg.getBoundingClientRect().width;
+          var bw = rg.getBoundingClientRect().width / m.k;
           if (bw > m.big) { m.big = bw; m.bigN = x[0].length; }
         }
       }
