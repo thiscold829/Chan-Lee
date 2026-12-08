@@ -794,3 +794,22 @@
   });
   document.addEventListener('play', function (e) { if (e.target.classList && e.target.classList.contains('pv__v')) stopYt(); }, true);
 })();
+
+// 68판: Apps 대표 넷. 줄에 마우스를 올리거나 키보드로 고르면 화면 벽이 그 앱으로 바뀐다
+(function () {
+  var box = document.querySelector('.apps');
+  if (!box) return;
+  var list = box.querySelector('.tile__feat');
+  var alts = box.querySelectorAll('.apps__alt');
+  if (!list || !alts.length) return;
+  function show(k) {
+    for (var i = 0; i < alts.length; i++) alts[i].classList.toggle('is-on', alts[i].getAttribute('data-k') === k);
+  }
+  Array.prototype.forEach.call(list.querySelectorAll('a[data-k]'), function (a) {
+    var k = a.getAttribute('data-k');
+    a.addEventListener('mouseenter', function () { show(k); });
+    a.addEventListener('focus', function () { show(k); });
+  });
+  list.addEventListener('mouseleave', function () { show(''); });
+  list.addEventListener('focusout', function (e) { if (!list.contains(e.relatedTarget)) show(''); });
+})();
